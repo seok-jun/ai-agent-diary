@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "timezone": "Asia/Seoul",
   "codex": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-06",
     "summary": {
-      "lifetimeTokens": 13820722293,
+      "lifetimeTokens": 13898099541,
       "peakDailyTokens": 709138624,
       "longestRunningTurnSec": 28564,
-      "currentStreakDays": 21,
+      "currentStreakDays": 24,
       "longestStreakDays": 41
     },
     "daily": [
@@ -685,16 +685,28 @@
       },
       {
         "date": "2026-12-01",
-        "tokens": 92190683
+        "tokens": 92523452
+      },
+      {
+        "date": "2026-12-02",
+        "tokens": 15207325
+      },
+      {
+        "date": "2026-12-03",
+        "tokens": 342175
+      },
+      {
+        "date": "2026-12-04",
+        "tokens": 61494979
       }
     ]
   },
   "claude": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-06",
     "summary": {
-      "totalTokens": 9871986660,
+      "totalTokens": 9922114681,
       "peakDailyTokens": 1293574512,
-      "activeDays": 49
+      "activeDays": 52
     },
     "daily": [
       {
@@ -891,7 +903,19 @@
       },
       {
         "date": "2026-12-02",
-        "tokens": 59973253
+        "tokens": 67228922
+      },
+      {
+        "date": "2026-12-03",
+        "tokens": 7454912
+      },
+      {
+        "date": "2026-12-05",
+        "tokens": 10071947
+      },
+      {
+        "date": "2026-12-06",
+        "tokens": 25345493
       }
     ]
   },
