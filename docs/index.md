@@ -3,7 +3,7 @@ title: "AI Agent Diary"
 layout: home
 nav_order: 1
 permalink: /
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-11
 ---
 
 {% assign all_posts = site.pages | where_exp: "item", "item.date != nil" %}
@@ -12,6 +12,7 @@ last_modified_at: 2026-10-19
 {% assign latest_page = recent_pages | first %}
 {% assign series_posts = site.pages | where: "parent", "Agent SDD 개발 일지" | sort: "nav_order" %}
 {% assign last_series_post = series_posts | last %}
+{% assign migration_posts = site.pages | where: "parent", "레거시 이관 하네스 일지" | sort: "nav_order" %}
 {% assign standalone_posts = site.pages | where: "parent", "단독 글" | sort: "nav_order" %}
 
 <div class="series-hero">
@@ -29,7 +30,9 @@ last_modified_at: 2026-10-19
   </div>
   <div class="series-index series-index--flat">
     {% for article in recent_pages %}
-    <a class="series-row" href="{{ article.url | relative_url }}">
+    {% assign cover = article.image.thumbnail | default: article.image.path | default: article.image %}
+    <a class="series-row{% if cover and cover != '/assets/images/brand/og-default.png' %} series-row--cover{% endif %}" href="{{ article.url | relative_url }}">
+      {% if cover and cover != '/assets/images/brand/og-default.png' %}<img class="series-row-cover" src="{{ cover | relative_url }}" alt="" width="240" height="126" loading="lazy">{% endif %}
       <span class="series-body">
         <span class="series-row-meta">
           {% if forloop.first %}<span class="latest-badge">NEW</span>{% endif %}
@@ -70,6 +73,16 @@ last_modified_at: 2026-10-19
         </li>
       </ol>
       <a class="series-card-more" href="./series/agent-sdd/">시리즈 전체 보기 →</a>
+    </div>
+    <div class="series-card series-card--grouped">
+      <span class="series-card-kicker">Series · {{ migration_posts.size }}편</span>
+      <h3><a href="./series/legacy-migration-harness/">레거시 이관 하네스 일지</a></h3>
+      <p>같은 화면을 다섯 번 채점하자 기능 수부터 달라졌습니다. 팀 하네스 안에서 원본의 동작을 한 줄씩 뽑고, 옮긴 결과를 실제 화면과 DB에서 확인한 기록입니다.</p>
+      <div class="series-index">
+        {%- for post in migration_posts %}
+        {% include post-row.html post=post number=true %}
+        {%- endfor %}
+      </div>
     </div>
   </div>
 </section>

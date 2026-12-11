@@ -209,20 +209,11 @@ body {
   color: $archive-primary-dark;
 }
 
-// Decorative emoji on the top-level sidebar sections. Purely visual —
-// matched by link href, so no front-matter title changes and child
-// `parent:` matching stays intact. Swap the emoji freely.
-.nav-list-link[href$="/ai-agent-diary/"]::before,
-.nav-list-link[href$="/series/agent-sdd/"]::before,
-.nav-list-link[href$="/series/ai-future-dialogue/"]::before,
-.nav-list-link[href$="/standalone/"]::before {
+// Top-level icons are chosen by URL in head_custom.html, including the active page.
+.site-nav > .nav-list > .nav-list-item > .nav-list-link::before {
+  content: var(--sidebar-icon, none);
   margin-right: 0.5rem;
 }
-
-.nav-list-link[href$="/ai-agent-diary/"]::before { content: "🏠"; }
-.nav-list-link[href$="/series/agent-sdd/"]::before { content: "🤖"; }
-.nav-list-link[href$="/series/ai-future-dialogue/"]::before { content: "🔮"; }
-.nav-list-link[href$="/standalone/"]::before { content: "📝"; }
 
 // Dot marker + single-line truncation on second-level sidebar items
 // (individual posts within a series/section), so long titles don't wrap
@@ -470,6 +461,19 @@ body {
 
 .home-latest .series-index {
   margin-top: 0;
+}
+
+.home-latest .series-row--cover {
+  grid-template-columns: clamp(5rem, 18vw, 9rem) minmax(0, 1fr);
+  align-items: center;
+}
+
+.home-latest .series-row-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 40 / 21;
+  object-fit: cover;
+  border-radius: 0.35rem;
 }
 
 // Home hero: one line of last-30-day numbers, filled by home-summary.js.
