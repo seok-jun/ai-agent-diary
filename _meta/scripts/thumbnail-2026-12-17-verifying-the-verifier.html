@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<!-- 2026-12-17 단독 글 표지 조판. 1200x630 화면을 2배율로 찍어 thumbnail.jpg로 쓴다. 배치는 draw-migration-covers.py의 left와 같다. -->
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; font-family: 'Malgun Gothic', sans-serif }
+  main { width: 1200px; height: 630px; display: flex; background: #071e48; color: #ffefcf; overflow: hidden }
+  img { width: 63%; height: 100%; object-fit: cover; object-position: 58% 50%; min-width: 0 }
+  section { width: 37%; padding: 40px 28px 42px; display: flex; flex-direction: column; justify-content: space-between }
+  header { display: flex; justify-content: space-between; align-items: baseline; font-size: 19px; font-weight: 700; border-top: 3px solid; padding-top: 10px }
+  header b { font: bold 30px Georgia, serif }
+  h1 { margin: 0; font-size: 57px; line-height: 1.21; letter-spacing: -.065em; font-weight: 900 }
+  h1 span { display: block; white-space: nowrap }
+</style>
+<main>
+  <section>
+    <header>AI Agent Diary<b>12.17</b></header>
+    <h1><span>검사를</span><span>통과했는데</span><span>화면이</span><span>안 돌아갔다</span></h1>
+  </section>
+  <img alt="" src="../illustrations/standalone/2026-12-17-verifying-the-verifier.png">
+</main>
+</html>

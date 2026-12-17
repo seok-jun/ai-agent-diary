@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="388" viewBox="0 0 700 388" role="img" aria-labelledby="title desc">
+<title id="title">같은 조작 실수로 무엇이 바뀌었나</title>
+<desc id="desc">라디오 버튼을 빗나가 정상 기능을 결함으로 기록했다. 행 추가 버튼을 빗나가 개발 DB의 기존 행을 덮어썼다.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<text x="10" y="29" font-size="21" font-weight="700" text-anchor="start" fill="#172e48">같은 조작 실수로 무엇이 바뀌었나</text>
+<text x="350" y="74" font-size="17" font-weight="700" text-anchor="middle" fill="#172e48">좌표로 누른 곳이 빗나감</text>
+<path d="M350 85v18m-171 19v-12q0-7 7-7h328q7 0 7 7v12" stroke="#899aab" stroke-width="1.5" fill="none"/>
+<g transform="translate(179 162) scale(1.16) translate(-60 -32)" stroke="#899aab" stroke-width="1.6" fill="white"><circle cx="17" cy="19" r="7"/><circle cx="17" cy="19" r="3.5" fill="#1467b4" stroke="none"/><circle cx="17" cy="44" r="7"/><path d="M31 19h35M31 44h35" stroke-width="3"/><path d="M83 36l10 10m0-10L83 46" stroke="#bb332f" stroke-width="2.5"/><path transform="translate(91 42)" d="M0 0L3 19L8 14L13 22L17 20L12 12L19 11Z" stroke="white" fill="#172e48"/></g>
+<text x="179" y="226" font-size="18" font-weight="700" text-anchor="middle" fill="#172e48">라디오 버튼</text>
+<text x="179" y="253" font-size="16" font-weight="400" text-anchor="middle" fill="#4b6074">그대로인 값을 보고</text>
+<text x="179" y="275" font-size="16" font-weight="400" text-anchor="middle" fill="#4b6074">기능이 고장 났다고 판정</text>
+<g transform="translate(179 288) rotate(90)" fill="none" stroke="#1467b4" stroke-width="1.8"><path d="M0 0h23m-7-5 7 5-7 5"/></g>
+<rect x="17" y="324" width="324" height="52" rx="8" fill="#e8f3ff"/>
+<text x="179" y="356" font-size="17" font-weight="700" text-anchor="middle" fill="#172e48">멀쩡한 기능을 결함으로 기록</text>
+<g transform="translate(521 162) scale(1.16) translate(-60 -32)" stroke="#899aab" stroke-width="1.6" fill="white"><g transform="translate(0 19) scale(1 .72)"><rect x="12" y="7" width="93" height="50" rx="3"/>
+<path d="M12 20H105M12 32H105M12 45H105M41 7V57M76 7V57"/>
+<path d="M18 14h15m15 0h20m14 0h15" stroke="#172e48"/></g><g stroke="#b9580c"><rect x="75" y="2" width="30" height="16" rx="3"/><path d="M86 10h8m-4-4v8"/><path d="M14 38h89" stroke-opacity=".45" stroke-width="6"/></g><path d="M55 5l10 10m0-10L55 15" stroke="#bb332f" stroke-width="2.5"/><path transform="translate(62 13)" d="M0 0L3 19L8 14L13 22L17 20L12 12L19 11Z" stroke="white" fill="#172e48"/></g>
+<text x="521" y="226" font-size="18" font-weight="700" text-anchor="middle" fill="#172e48">행 추가 버튼</text>
+<text x="521" y="253" font-size="16" font-weight="400" text-anchor="middle" fill="#4b6074">새 행인 줄 알고</text>
+<text x="521" y="275" font-size="16" font-weight="400" text-anchor="middle" fill="#4b6074">맨 위 행에 시험 값을 저장</text>
+<g transform="translate(521 288) rotate(90)" fill="none" stroke="#b9580c" stroke-width="1.8"><path d="M0 0h23m-7-5 7 5-7 5"/></g>
+<rect x="359" y="324" width="324" height="52" rx="8" fill="#fff0e3"/>
+<text x="521" y="356" font-size="17" font-weight="700" text-anchor="middle" fill="#172e48">개발 DB의 기존 행을 덮어씀</text>
+</g>
+</svg>

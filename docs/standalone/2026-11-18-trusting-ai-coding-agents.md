@@ -1,7 +1,7 @@
 ---
 title: "AI 코딩 에이전트를 믿는 방법이 바뀌고 있다"
 parent: "단독 글"
-nav_order: 1
+nav_order: 2
 permalink: /standalone/2026-11-18-trusting-ai-coding-agents/
 date: 2026-11-18
 image: /assets/images/standalone/2026-11-18-trusting-ai-coding-agents/thumbnail.png
