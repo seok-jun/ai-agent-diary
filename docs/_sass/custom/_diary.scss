@@ -1,0 +1,72 @@
+// Diary Sans is the locally subsetted variable face from Pretendard 1.3.9 (OFL).
+@font-face {
+  font-family: "Diary Sans";
+  src: url("../fonts/diary-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.diary {
+  --ink: #211f1b;
+  --muted: #6b6862;
+  --rule: #e7e5df;
+  --accent: #c64510;
+  background: #fffefa;
+  color: var(--ink);
+  font: 450 1rem/1.55 "Diary Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  [hidden] { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  button, select { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  :focus-visible { outline: 3px solid #3567be; outline-offset: 3px; }
+  h2 { margin: 0; color: inherit; font-size: 1.65rem !important; line-height: 1.3; font-weight: 800; letter-spacing: -.045em; }
+  .diary-wrap { width: min(90%, 70rem); margin-inline: auto; }
+  #articles, #series { scroll-margin-top: 1.5rem; }
+  footer { display: flex; justify-content: space-between; padding: 1.6rem 0 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); }
+}
+
+.diary-head {
+  border-bottom: 1px solid var(--rule);
+  .diary-wrap, nav, .diary-logo, .diary-tools { display: flex; align-items: center; }
+  .diary-wrap { min-height: 5rem; justify-content: space-between; }
+  .diary-logo { gap: .55rem; font-size: 1.52rem; font-weight: 850; letter-spacing: -.055em; }
+  nav { gap: clamp(1.4rem, 3vw, 2.7rem); font-size: 1.02rem; font-weight: 650; margin-right: 5%; }
+  nav a { position: relative; padding: .65rem 0; }
+  nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 4px; height: 3px; background: #ff682e; border-radius: 4px; }
+  .diary-tools { gap: .25rem; margin-right: -.6rem; }
+  .diary-tools > * { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; }
+  nav a:hover, .diary-tools > :hover { color: var(--accent); }
+}
+
+.diary #diary-search {
+  width: min(92%, 39rem);
+  margin: 10vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  color: var(--ink);
+  box-shadow: 0 12px 80px #16120830;
+
+  &::backdrop { background: rgba(27, 24, 21, .46); }
+  form { margin: 0; }
+  button { position: absolute; right: 0; top: 0; height: 3.7rem; width: 3.7rem; z-index: 3; font-size: 1.75rem; }
+  .search, .search-input-wrap, .search-results { position: relative; padding: 0; width: 100%; height: auto !important; max-width: none; box-shadow: none; }
+  .search-input-wrap { height: 3.7rem !important; }
+  .search-label { padding-left: 1rem; }
+  .search-input { padding: 0 3.6rem 0 3rem; font: inherit; outline: 0; }
+  .search-results { top: auto; max-height: 65dvh !important; }
+  .search-result { padding: .75rem 1rem; }
+  .search-result-title, .search-result-highlight, .search-icon { color: var(--accent); }
+}
+
+@media (max-width: 780px) {
+  .diary-head {
+    .diary-wrap { flex-wrap: wrap; padding-top: .6rem; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: .45rem; font-size: .95rem; padding-bottom: .3rem; }
+    .diary-logo { font-size: 1.32rem; }
+    .diary-logo svg { width: 2rem; }
+  }
+}

@@ -1,0 +1,26 @@
+---
+layout: diary
+---
+{%- capture body -%}
+  {%- if site.heading_anchors != false -%}
+    {% include vendor/anchor_headings.html html=content beforeHeading="true" anchorBody="<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><use xlink:href=\"#svg-link\"></use></svg>" anchorClass="anchor-heading" anchorAttrs="aria-labelledby=\"%html_id%\"" %}
+  {%- else -%}
+    {{ content }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if page.date -%}
+  {% assign body = body | replace: '<table', '<div class="table-wrapper"><table' | replace: '</table>', '</table></div>' %}
+  {% include story.html %}
+{%- elsif page.has_children -%}
+  <div class="catalog main-content" data-section="{{ page.url | split: '/' | last }}">
+    {% if body contains 'class="table-wrapper"' %}
+      {{ body }}
+    {% else %}
+      {{ body | replace: '<table', '<div class="table-wrapper"><table' | replace: '</table>', '</table></div>' }}
+    {% endif %}
+  </div>
+{%- elsif page.url == '/about/' -%}
+  <div class="profile main-content">{{ body }}</div>
+{%- else -%}
+  <div class="activity-page main-content">{{ body }}</div>
+{%- endif -%}

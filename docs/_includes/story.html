@@ -1,0 +1,73 @@
+{% assign collection = site.pages | where: 'title', page.parent | first %}
+{% assign siblings = site.pages | where: 'parent', page.parent | sort: 'nav_order' %}
+{% if page.parent == '단독 글' %}{% assign siblings = siblings | reverse %}{% endif %}
+{% for entry in siblings %}
+  {% if entry.url == page.url %}
+    {% assign story_index = forloop.index0 %}
+    {% unless forloop.first %}
+      {% assign prior = forloop.index0 | minus: 1 %}
+      {% assign previous_post = siblings[prior] %}
+    {% endunless %}
+    {% assign next_post = siblings[forloop.index] %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+{% comment %}Keep the original heading ID and any editorial note in the publication line.{% endcomment %}
+{% assign heading = body | split: '</h1>' | first | append: '</h1>' %}
+{% assign prose = body | remove_first: heading | strip %}
+{% assign date_line = prose | split: '</p>' | first | append: '</p>' %}
+{% if date_line contains '게시' %}
+  {% assign prose = prose | remove_first: date_line %}
+  {% assign published = date_line | strip_html | strip | remove_first: ' 게시' %}
+{% else %}
+  {% assign published = page.date | date: '%Y.%m.%d' %}
+{% endif %}
+{% assign minutes = prose | strip_html | strip_newlines | size | plus: 499 | divided_by: 500 | at_least: 1 %}
+
+<div class="read-progress" aria-hidden="true"></div>
+<div class="reading-layout">
+  <header class="story-heading">
+    <div class="story-category">
+      <a href="{{ collection.url | relative_url }}">
+        <svg width="16" height="18" viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><path d="M2 3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/></svg>
+        {{ page.parent }}
+      </a>
+      {% unless page.parent == '단독 글' %}
+      <span>{% if page.nav_order == 0 %}프롤로그{% else %}{{ page.nav_order }}편{% endif %}</span>
+      {% endunless %}
+    </div>
+    {{ heading }}
+    <div class="byline">
+      <a href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ published }}</time>
+      <span><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 5v5l3 2"/></svg>약 {{ minutes }}분</span>
+    </div>
+  </header>
+  <aside class="reading-tools" hidden>
+    <details class="outline">
+      <summary>이 글의 목차</summary>
+      <nav aria-label="이 글의 목차"></nav>
+    </details>
+    <div class="reading-actions">
+      <a href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      <button type="button" class="copy-url" aria-label="글 링크 복사" title="글 링크 복사" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-6.5 1.5-3 3a4 4 0 0 0 5.7 5.7l3-3m-2.4-10.4 3-3a4 4 0 0 1 5.7 5.7l-3 3"/></svg></button>
+      <span role="status"></span>
+    </div>
+  </aside>
+  <article class="story main-content">
+    {% if page.series_notice %}{% include agent-sdd-notice.html %}{% endif %}
+    {{ prose }}
+  </article>
+  <section class="story-end" aria-label="다른 글 읽기">
+    <a class="back-index" href="{{ collection.url | relative_url }}">{{ page.parent }} 목차 <svg aria-hidden="true"><use href="#diary-arrow"/></svg></a>
+    <nav class="neighbors" aria-label="앞뒤 글">
+      {% if previous_post %}
+      <a href="{{ previous_post.url | relative_url }}"><small>← 이전 글</small>{{ previous_post.list_title | default: previous_post.title | escape }}</a>
+      {% endif %}
+      {% if next_post %}
+      <a class="next" href="{{ next_post.url | relative_url }}"><small>다음 글 →</small>{{ next_post.list_title | default: next_post.title | escape }}</a>
+      {% endif %}
+    </nav>
+    {% include related.html %}
+  </section>
+</div>

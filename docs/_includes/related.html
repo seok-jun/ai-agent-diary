@@ -1,0 +1,34 @@
+{% comment %}
+  Prefer posts explicitly linked by the author, then nearby posts in reading
+  order. The adjacent entries already have their own links.
+{% endcomment %}
+{% assign candidates = site.pages | where_exp: 'p', 'p.date != nil' | sort: 'date' | reverse %}
+{% assign related = '' | split: ',' %}
+{% for candidate in candidates %}
+  {% if candidate.url == page.url or candidate.url == previous_post.url or candidate.url == next_post.url %}{% continue %}{% endif %}
+  {% assign link = candidate.url | relative_url | prepend: 'href="' | append: '"' %}
+  {% assign local_link = candidate.url | split: '/' | last | prepend: 'href="../' | append: '/"' %}
+  {% if prose contains link or prose contains local_link %}
+    {% assign related = related | push: candidate %}
+    {% if related.size == 2 %}{% break %}{% endif %}
+  {% endif %}
+{% endfor %}
+{% if related.size < 2 %}
+  {% assign offsets = '2,-2,3,-3' | split: ',' %}
+  {% for offset in offsets %}
+    {% assign position = story_index | plus: offset %}
+    {% if position < 0 or position >= siblings.size %}{% continue %}{% endif %}
+    {% assign candidate = siblings[position] %}
+    {% if related contains candidate %}{% continue %}{% endif %}
+    {% assign related = related | push: candidate %}
+    {% if related.size >= 2 %}{% break %}{% endif %}
+  {% endfor %}
+{% endif %}
+{% if related.size > 0 %}
+<h2>함께 읽을 글</h2>
+<div class="series-index series-index--flat">
+  {% for entry in related limit: 2 %}
+    {% include post-row.html post=entry %}
+  {% endfor %}
+</div>
+{% endif %}

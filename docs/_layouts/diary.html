@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+{% include head.html %}
+<body class="diary" id="top">
+  <a class="skip-to-main" href="#main-content">본문 바로가기</a>
+  {% include icons/icons.html %}
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="diary-arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header class="diary-head" id="main-header">
+    <div class="diary-wrap">
+      <a class="diary-logo" href="{{ '/' | relative_url }}">
+        <svg width="37" height="40" viewBox="0 0 40 42" fill="none" stroke="#211f1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g transform="rotate(-7 20 21)">
+            <rect x="7" y="5" width="28" height="34" rx="4" fill="#211f1c"/>
+            <rect x="6" y="3" width="29" height="34" rx="4" fill="#ff682d"/>
+            <path d="M3 11h6M3 19h6M3 27h6M15 14l5 5-5 5m8 0h5"/>
+          </g>
+        </svg>
+        AI Agent Diary
+      </a>
+      <nav aria-label="주 메뉴">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>홈</a>
+        <a href="{{ '/' | relative_url }}#articles"{% if page.url contains '/standalone/' %} aria-current="location"{% endif %}>전체 글</a>
+        <a href="{{ '/' | relative_url }}#series"{% if page.url contains '/series/' %} aria-current="location"{% endif %}>시리즈</a>
+        <a href="{{ '/activity/' | relative_url }}"{% if page.url == '/activity/' %} aria-current="page"{% endif %}>개발 활동</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
+      </nav>
+      <div class="diary-tools">
+        <button type="button" id="open-search" aria-label="글 검색" aria-haspopup="dialog" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+        </button>
+        <a href="{{ site.gh_edit_repository }}" aria-label="블로그 GitHub 저장소">
+          <svg width="23" height="23" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.6.82-2.16-.08-.2-.35-1.02.08-2.13 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.7c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.43 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.16 0 3.08-1.87 3.75-3.66 3.95.29.25.55.74.55 1.5v2.32c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+  <dialog id="diary-search" aria-label="블로그 글 검색">
+    {% include components/search_header.html %}
+    <form method="dialog"><button aria-label="검색 닫기">×</button></form>
+  </dialog>
+  <main id="main-content" class="diary-wrap">
+    {{ content }}
+  </main>
+  <footer class="diary-wrap">
+    <a href="{{ '/about/' | relative_url }}">© seok jun · AI Agent Diary</a>
+    {% if site.gh_edit_link and page.url != '/' %}
+    <a class="edit-link" href="{{ site.gh_edit_repository }}/{{ site.gh_edit_view_mode }}/{{ site.gh_edit_branch }}/{{ site.gh_edit_source }}/{{ page.path }}">{{ site.gh_edit_link_text }}</a>
+    {% endif %}
+    <a href="#top">맨 위로 ↑</a>
+  </footer>
+  <script src="{{ '/assets/js/diary.js' | relative_url }}" defer></script>
+  {% if page.url == '/' %}
+  <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
+  {% elsif page.date %}
+  <script src="{{ '/assets/js/reader.js' | relative_url }}" defer></script>
+  {% endif %}
+</body>
+</html>
