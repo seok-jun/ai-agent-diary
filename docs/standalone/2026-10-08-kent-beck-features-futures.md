@@ -4,7 +4,7 @@ parent: "단독 글"
 nav_order: 6
 permalink: /standalone/2026-10-08-kent-beck-features-futures/
 date: 2026-10-08
-last_modified_at: 2026-10-19
+last_modified_at: 2026-12-17
 description: "켄트 백의 Prodacity 2026 강연을 기능과 변경 가능성 그래프, 가상 사례, 도식으로 풀어 읽는다. 후반에는 Adaptive Agentic SDD와 비교하며 명세, 검증, 다음 변경의 관계를 짚는다."
 summary: "Features와 Futures 그래프를 쉽게 풀고, 명세·검증·다음 변경의 관계를 Adaptive Agentic SDD와 비교."
 image: /assets/images/standalone/2026-10-08-kent-beck-features-futures/thumbnail.png
@@ -329,7 +329,7 @@ AI가 기능을 하나 끝내면 바로 다음 것을 시키고 싶어진다. �
 
 - [Kent Beck: Software Engineering in the Age of AI — Prodacity 2026](https://www.youtube.com/watch?v=F8fBgDCf2Y4) — 강연 영상. Features/Futures 그림은 22분·26분 전후, Effort에서 Mission으로 이어지는 그림은 46분 전후 화면을 확인했다.
 - [Rise8 공식 강연 전문과 요약](https://www.rise8.us/videos/kent-beck-software-engineering-in-the-age-of-ai) — 발언의 맥락을 확인한 자료다.
-- [Adaptive Agentic SDD](https://github.com/seok-jun/adaptive-agentic-sdd) — 방법론 소개와 도입 안내다. 한국어판은 1.0 미리보기 브랜치의 [`ko/`](https://github.com/seok-jun/adaptive-agentic-sdd/tree/v1-preview/ko)에 있다.
+- [Adaptive Agentic SDD](https://github.com/seok-jun/adaptive-agentic-sdd) — 도입 방법은 [한국어 가이드](https://github.com/seok-jun/adaptive-agentic-sdd/blob/main/ko/README.md)에 정리돼 있다. 당시의 [1.0 미리보기 한국어판](https://github.com/seok-jun/adaptive-agentic-sdd/tree/v1-preview/ko)도 참고할 수 있다.
 - [Adaptive Agentic SDD — Workflow](https://github.com/seok-jun/adaptive-agentic-sdd/blob/v0.2.0/docs/workflow.md), [Risk Grades](https://github.com/seok-jun/adaptive-agentic-sdd/blob/v0.2.0/docs/risk-grades.md) — 비교에 사용한 공개 v0.2 기준 문서. 이후 버전의 변경과 구분할 수 있도록 `v0.2.0` 보존 태그에 연결했다.
 - `my-honey-chat`의 공통 파서 분리 작업(2026-08-29, PR #54) — 비공개 프로젝트의 실제 사례. 7절에 변경 전후 호출과 모듈 배치를 발췌했다.
 

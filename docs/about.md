@@ -25,6 +25,6 @@ last_modified_at: 2026-12-17
 
 ## 링크
 
-- **방법론 저장소** — [adaptive-agentic-sdd](https://github.com/seok-jun/adaptive-agentic-sdd) ([1.0 미리보기 한국어판](https://github.com/seok-jun/adaptive-agentic-sdd/tree/v1-preview/ko)). 연재에서 다듬은 Adaptive SDD 워크플로의 현재 기준이다.
+- **방법론 저장소** — [Adaptive Agentic SDD](https://github.com/seok-jun/adaptive-agentic-sdd) · [v1.3.0 정식 릴리스](https://github.com/seok-jun/adaptive-agentic-sdd/releases/tag/v1.3.0) · [한국어 가이드](https://github.com/seok-jun/adaptive-agentic-sdd/blob/main/ko/README.md)
 - **블로그 저장소** — [seok-jun/ai-agent-diary](https://github.com/seok-jun/ai-agent-diary)
 - **Velog** — [@hiha12ha](https://velog.io/@hiha12ha/posts). 예전 글 일부가 남아 있다. 지금은 갱신하지 않는다.
