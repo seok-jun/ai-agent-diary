@@ -13,7 +13,7 @@ image:
 
 # 다섯 화면을 한꺼번에 돌렸다
 
-_초안 · 게시일 미정_
+_2026.12.11 게시_
 
 ![파랑과 노랑의 전선들이 따로 뻗어 가다 한 접속판에서 만난다.]({{ '/assets/images/legacy-migration-harness/008-five-screens-at-once/thumbnail.jpg' | relative_url }})
 

@@ -13,7 +13,7 @@ image:
 
 # 깔끔하게 끝내려다 하루 반을 썼다
 
-_초안 · 게시일 미정_
+_2026.12.11 게시_
 
 ![가지런히 묶은 카드 더미와 아직 펼쳐 둔 카드 사이에 붉은 책갈피가 걸려 있다.]({{ '/assets/images/legacy-migration-harness/007-two-kinds-of-done/thumbnail.jpg' | relative_url }})
 

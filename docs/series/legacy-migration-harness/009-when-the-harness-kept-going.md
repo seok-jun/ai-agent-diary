@@ -13,7 +13,7 @@ image:
 
 # 하네스가 멈추지 않았다
 
-_초안 · 게시일 미정_
+_2026.12.11 게시_
 
 ![종이띠의 찢어진 부분이 감지 레버를 지나가도 롤러는 계속 돌아간다.]({{ '/assets/images/legacy-migration-harness/009-when-the-harness-kept-going/thumbnail.jpg' | relative_url }})
 

@@ -13,7 +13,7 @@ image:
 
 # 화면 코드에 안 보이는 동작을 찾았다
 
-_초안 · 게시일 미정_
+_2026.12.11 게시_
 
 ![초록색 판독기와 두루마리 사이로 기계가 뚫은 구멍과 손으로 보탠 표시가 이어진다.]({{ '/assets/images/legacy-migration-harness/004-fill-the-list/thumbnail.jpg' | relative_url }})
 

@@ -13,7 +13,7 @@ image:
 
 # 같은 오답도 통과한다
 
-_초안 · 게시일 미정_
+_2026.12.11 게시_
 
 ![두 인쇄기가 똑같이 끊어진 고리를 찍었다. 그 위에 놓인 기준 도안의 고리는 온전하다.]({{ '/assets/images/legacy-migration-harness/006-same-wrong-answer/thumbnail.jpg' | relative_url }})
 
